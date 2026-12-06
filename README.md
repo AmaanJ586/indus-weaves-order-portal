@@ -29,4 +29,28 @@ Every test in this project is performed only against a portal running in an isol
 - `detection/` – detection rules (Task 4)
 
 ## How to start the portal and lab
-*To be added once the portal is built.*
+
+### Requirements
+VirtualBox with an Ubuntu VM (Host-Only adapter at 192.168.56.10), Python 3 and Git.
+
+### Start the portal
+```
+git clone <repo-url>
+cd <repo-folder>/app
+python3 -m venv venv
+source venv/bin/activate
+pip install flask
+python seed.py      # creates portal.db with 4 users and 60 sample orders
+python app.py       # portal on http://192.168.56.10:5000
+```
+
+### Sample logins (lab only)
+| User | Password | Role |
+|---|---|---|
+| admin | Admin@123 | admin |
+| sales1 | Sales1@123 | sales |
+| sales2 | Sales2@123 | sales |
+| dispatch1 | Dispatch1@123 | dispatch |
+
+### Lab isolation
+All testing is done only against this portal in my own isolated VirtualBox lab. See the scope note for the rules.
