@@ -15,16 +15,18 @@ Every test in this project is performed only against a portal running in an isol
 ## Tasks
 | Task | Description | Status |
 |---|---|---|
-| 1 | Stand up the sample order portal and isolated test lab | In progress |
-| 2 | Chain broken access control and injection into a data-exfiltration proof | Pending |
+| 1 | Stand up the sample order portal and isolated test lab | Done |
+| 2 | Chain broken access control and injection into a data-exfiltration proof | Done |
 | 3 | Fix the portal and prove each fix before/after | Pending |
 | 4 | Add detection rules for the chained attack | Pending |
 | 5 | Write and rehearse the incident runbook | Pending |
 | 6 | Package the engagement, handover and demo | Pending |
 
+Task 2 findings (IDOR and chained SQL injection, with request/response/log evidence): [docs/findings.md](docs/findings.md)
+
 ## Repository structure
 - `app/` – the sample order portal
-- `docs/` – scope note and other documents
+- `docs/` – scope note, task findings and other documents
 - `evidence/` – screenshots and test output
 - `detection/` – detection rules (Task 4)
 
