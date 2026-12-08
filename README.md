@@ -22,7 +22,7 @@ Every test in this project is performed only against a portal running in an isol
 | 5 | Write and rehearse the incident runbook | Pending |
 | 6 | Package the engagement, handover and demo | Pending |
 
-Task 2 findings (IDOR and chained SQL injection, with request/response/log evidence): [docs/findings.md](docs/findings.md)
+Task 2 findings (IDOR and chained SQL injection, with request/response/log evidence): [docs/findings-task-2.md](docs/findings-task-2.md)
 
 Task 3 remediation (fixes applied, before/after proof, and manual test log confirming normal use): [docs/before-after-remediation-check.md](docs/before-after-remediation-check.md) · [docs/manual-test-log.md](docs/manual-test-log.md)
 
