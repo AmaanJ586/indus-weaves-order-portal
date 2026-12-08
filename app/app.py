@@ -44,16 +44,19 @@ def orders():
     if not session.get("user"):
         return redirect("/login")
     q = request.args.get("q", "")
-    # intentionally unsafe string-built query (lab only)
+    # FIX (was: unsafe f-string SQL, vulnerable to injection) - parameterized query
     if session["role"] == "admin":
-        sql = f"SELECT id, customer, product, status FROM orders WHERE customer LIKE '%{q}%'"
+        sql = "SELECT id, customer, product, status FROM orders WHERE customer LIKE ?"
+        params = (f"%{q}%",)
     else:
-        sql = (f"SELECT id, customer, product, status FROM orders "
-               f"WHERE owner_id={session['uid']} AND customer LIKE '%{q}%'")
+        sql = ("SELECT id, customer, product, status FROM orders "
+               "WHERE owner_id=? AND customer LIKE ?")
+        params = (session["uid"], f"%{q}%")
     try:
-        rows = db().execute(sql).fetchall()
-    except Exception as e:
-        return page("<h3>Database error</h3><pre>{{ e }}</pre>", e=str(e))
+        rows = db().execute(sql, params).fetchall()
+    except Exception:
+        # FIX (was: raw exception echoed to the user) - generic safe message only
+        return page("<h3>Something went wrong. Please try a different search.</h3>"), 500
     return page("""<h2>Orders</h2>
     <form>Search customer: <input name="q" value="{{ q }}"><button>Search</button></form><br>
     <table><tr><th>ID</th><th>Customer</th><th>Product</th><th>Status</th></tr>
@@ -65,10 +68,12 @@ def orders():
 def order_detail(order_id):
     if not session.get("user"):
         return redirect("/login")
-    # intentionally no ownership check (lab only)
     o = db().execute("SELECT * FROM orders WHERE id=?", (order_id,)).fetchone()
     if not o:
         return page("<h3>Order not found</h3>"), 404
+    # FIX (was: no ownership check at all) - only the owner, admin, or dispatch may view
+    if session["role"] not in ("admin", "dispatch") and o["owner_id"] != session["uid"]:
+        return page("<h3>403 - You do not have access to this order</h3>"), 403
     return page("""<h2>Order #{{ o['id'] }}</h2><table>
     <tr><th>Customer</th><td>{{ o['customer'] }}</td></tr>
     <tr><th>Product</th><td>{{ o['product'] }}</td></tr>
