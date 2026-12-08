@@ -11,6 +11,8 @@ import re
 from datetime import datetime
 from urllib.parse import urlparse, unquote
 
+ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
+
 LOG_LINE_RE = re.compile(
     r'^(?P<ip>\S+) \S+ \S+ \[(?P<ts>[^\]]+)\] '
     r'"(?P<method>\S+) (?P<path>.*) (?P<proto>HTTP/\d\.\d)" '
@@ -23,7 +25,8 @@ def parse_log(path):
     """Yields dicts: ip, timestamp (datetime), method, path, query, status (int), raw."""
     with open(path) as f:
         for line in f:
-            m = LOG_LINE_RE.match(line.strip())
+            clean_line = ANSI_RE.sub("", line.strip())
+            m = LOG_LINE_RE.match(clean_line)
             if not m:
                 continue
             raw_path = m.group("path")
@@ -35,5 +38,5 @@ def parse_log(path):
                 "path": parsed.path,
                 "query": unquote(parsed.query),
                 "status": int(m.group("status")),
-                "raw": line.strip(),
+                "raw": clean_line,
             }

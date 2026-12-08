@@ -1,0 +1,8 @@
+=== Rule 1: IDOR / order ID enumeration ===
+ALERT: 192.168.56.1 requested 5 distinct order IDs (11, 12, 20, 45, 58) between 2026-12-08 18:27:08 and 2026-12-08 18:27:14 (status codes seen: [200])
+
+=== Rule 2: Injection-style input ===
+No alerts.
+
+=== Rule 3: Admin page probing ===
+No alerts.

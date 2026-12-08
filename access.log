@@ -1,0 +1,29 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.0.2.15:5000
+[33mPress CTRL+C to quit[0m
+192.168.56.1 - - [08/Dec/2026 18:05:51] "[32mPOST /login HTTP/1.1[0m" 302 -
+192.168.56.1 - - [08/Dec/2026 18:05:52] "GET /orders HTTP/1.1" 200 -
+192.168.56.1 - - [08/Dec/2026 18:05:53] "GET /orders/11 HTTP/1.1" 200 -
+192.168.56.1 - - [08/Dec/2026 18:05:54] "GET /orders?q=Harbor HTTP/1.1" 200 -
+192.168.56.1 - - [08/Dec/2026 18:05:55] "GET /orders/12 HTTP/1.1" 200 -
+192.168.56.1 - - [08/Dec/2026 18:05:56] "GET /orders/20 HTTP/1.1" 200 -
+192.168.56.1 - - [08/Dec/2026 18:05:57] "GET /orders/58 HTTP/1.1" 200 -
+192.168.56.1 - - [08/Dec/2026 18:05:57] "GET /orders/45 HTTP/1.1" 200 -
+192.168.56.1 - - [08/Dec/2026 18:05:58] "GET /orders/4 HTTP/1.1" 200 -
+192.168.56.1 - - [08/Dec/2026 18:05:59] "GET /orders/33 HTTP/1.1" 200 -
+192.168.56.1 - - [08/Dec/2026 18:06:01] "[31m[1mGET /orders/8 HTTP/1.1[0m" 403 -
+192.168.56.1 - - [08/Dec/2026 18:06:02] "[31m[1mGET /orders/10 HTTP/1.1[0m" 403 -
+192.168.56.1 - - [08/Dec/2026 18:06:03] "[31m[1mGET /orders/13 HTTP/1.1[0m" 403 -
+192.168.56.1 - - [08/Dec/2026 18:06:03] "[31m[1mGET /orders/15 HTTP/1.1[0m" 403 -
+192.168.56.1 - - [08/Dec/2026 18:06:04] "[31m[1mGET /orders/18 HTTP/1.1[0m" 403 -
+192.168.56.1 - - [08/Dec/2026 18:06:05] "[31m[1mGET /orders/19 HTTP/1.1[0m" 403 -
+192.168.56.1 - - [08/Dec/2026 18:06:06] "GET /orders?q='+OR+1%3D1+--+ HTTP/1.1" 200 -
+192.168.56.1 - - [08/Dec/2026 18:06:07] "GET /orders?q=';+DROP+TABLE+orders-- HTTP/1.1" 200 -
+192.168.56.1 - - [08/Dec/2026 18:06:08] "[31m[1mGET /admin HTTP/1.1[0m" 403 -
+192.168.56.1 - - [08/Dec/2026 18:06:11] "[31m[1mGET /admin HTTP/1.1[0m" 403 -
+192.168.56.1 - - [08/Dec/2026 18:06:12] "[31m[1mGET /admin HTTP/1.1[0m" 403 -
+192.168.56.1 - - [08/Dec/2026 18:06:13] "[31m[1mGET /admin HTTP/1.1[0m" 403 -
