@@ -18,7 +18,7 @@ Every test in this project is performed only against a portal running in an isol
 | 1 | Stand up the sample order portal and isolated test lab | Done |
 | 2 | Chain broken access control and injection into a data-exfiltration proof | Done |
 | 3 | Fix the portal and prove each fix before/after | Done |
-| 4 | Add detection rules for the chained attack | Pending |
+| 4 | Add detection rules for the chained attack | Done |
 | 5 | Write and rehearse the incident runbook | Pending |
 | 6 | Package the engagement, handover and demo | Pending |
 
@@ -26,11 +26,16 @@ Task 2 findings (IDOR and chained SQL injection, with request/response/log evide
 
 Task 3 remediation (fixes applied, before/after proof, and manual test log confirming normal use): [docs/before-after-remediation-check.md](docs/before-after-remediation-check.md) · [docs/manual-test-log.md](docs/manual-test-log.md)
 
+Task 4 detection rules, test outputs, and false-positive/tuning notes: [docs/false-positives-task-4.md](docs/false-positives-task-4.md) · [normal-run-output.txt](normal-run-output.txt)
+
 ## Repository structure
 - `app/` – the sample order portal
-- `docs/` – scope note, task findings/remediation and other documents
+- `docs/` – scope note, task findings/remediation, detection notes, and other documents
 - `evidence/` – screenshots and test output
-- `detection/` – detection rules (Task 4)
+- `detection/` – log parser (`log_parser.py` with ANSI color stripping), rules (`rule1_idor_enumeration.py`, `rule2_injection_input.py`, `rule3_admin_probe.py`), and runner (`run_all_rules.py`)
+- `access.log` & `normal.log` – sample attack and normal traffic logs
+- `sample-run-output.txt` - rule runner output on normal and attack traffic
+- `normal-run-output.txt` – rule runner output on normal traffic
 
 ## How to start the portal and lab
 
@@ -46,7 +51,21 @@ source venv/bin/activate
 pip install flask
 python seed.py      # creates portal.db with 4 users and 60 sample orders
 python app.py       # portal on http://192.168.56.10:5000
+python3 detection/run_all_rules.py access.log > sample-run-output.txt
+python3 detection/run_all_rules.py normal.log > normal-run-output.txt
 ```
+
+### Sample logins (lab only)
+| User | Password | Role |
+|---|---|---|
+| admin | Admin@123 | admin |
+| sales1 | Sales1@123 | sales |
+| sales2 | Sales2@123 | sales |
+| dispatch1 | Dispatch1@123 | dispatch |
+
+### Lab isolation
+All testing is done only against this portal in my own isolated VirtualBox lab. See the scope note for the rules.
+
 
 ### Sample logins (lab only)
 | User | Password | Role |
