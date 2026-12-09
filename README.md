@@ -19,7 +19,7 @@ Every test in this project is performed only against a portal running in an isol
 | 2 | Chain broken access control and injection into a data-exfiltration proof | Done |
 | 3 | Fix the portal and prove each fix before/after | Done |
 | 4 | Add detection rules for the chained attack | Done |
-| 5 | Write and rehearse the incident runbook | Pending |
+| 5 | Write and rehearse the incident runbook | Done |
 | 6 | Package the engagement, handover and demo | Pending |
 
 Task 2 findings (IDOR and chained SQL injection, with request/response/log evidence): [docs/findings-task-2.md](docs/findings-task-2.md)
@@ -28,9 +28,11 @@ Task 3 remediation (fixes applied, before/after proof, and manual test log confi
 
 Task 4 detection rules, test outputs, and false-positive/tuning notes: [docs/false-positives-task-4.md](docs/false-positives-task-4.md) · [normal-run-output.txt](normal-run-output.txt)
 
+Task 5 incident runbook (three incidents, roles, containment, evidence handling) and rehearsal log (one incident walked through with real timestamps, plus the gap it surfaced): [docs/incident-runbook.md](docs/incident-runbook.md) · [docs/rehearsal-log.md](docs/rehearsal-log.md)
+
 ## Repository structure
 - `app/` – the sample order portal
-- `docs/` – scope note, task findings/remediation, detection notes, and other documents
+- `docs/` – scope note, task findings/remediation, detection notes, incident runbook/rehearsal log, and other documents
 - `evidence/` – screenshots and test output
 - `detection/` – log parser (`log_parser.py` with ANSI color stripping), rules (`rule1_idor_enumeration.py`, `rule2_injection_input.py`, `rule3_admin_probe.py`), and runner (`run_all_rules.py`)
 - `access.log` & `normal.log` – sample attack and normal traffic logs
@@ -54,18 +56,6 @@ python app.py       # portal on http://192.168.56.10:5000
 python3 detection/run_all_rules.py access.log > sample-run-output.txt
 python3 detection/run_all_rules.py normal.log > normal-run-output.txt
 ```
-
-### Sample logins (lab only)
-| User | Password | Role |
-|---|---|---|
-| admin | Admin@123 | admin |
-| sales1 | Sales1@123 | sales |
-| sales2 | Sales2@123 | sales |
-| dispatch1 | Dispatch1@123 | dispatch |
-
-### Lab isolation
-All testing is done only against this portal in my own isolated VirtualBox lab. See the scope note for the rules.
-
 
 ### Sample logins (lab only)
 | User | Password | Role |

@@ -1,0 +1,9 @@
+=== Rule 1: IDOR / order ID enumeration ===
+ALERT: 192.168.56.1 requested 5 distinct order IDs (11, 12, 20, 45, 58) between 2026-12-08 18:05:53 and 2026-12-08 18:05:57 (status codes seen: [200])
+
+=== Rule 2: Injection-style input ===
+ALERT: 192.168.56.1 at 2026-12-08 18:06:06 sent suspicious query on /orders: "q='+OR+1=1+--+" (status 200)
+ALERT: 192.168.56.1 at 2026-12-08 18:06:07 sent suspicious query on /orders: "q=';+DROP+TABLE+orders--" (status 200)
+
+=== Rule 3: Admin page probing ===
+ALERT: 192.168.56.1 was refused /admin 2 times between 2026-12-08 18:06:08 and 2026-12-08 18:06:11
