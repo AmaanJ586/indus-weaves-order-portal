@@ -79,10 +79,10 @@ A rehearsal of Incident 1 (IDOR) on 08 Dec 2026 — see `docs/rehearsal-log.md` 
 
 **Command to use when confirming an alert (added to all three incidents' containment steps):**
 ```bash
-grep -A2 -B2 "<order id or path from the alert>" access.log
+grep -A2 -B2 "<order id or path from the alert>" evidence/task-5/access.log
 ```
 or, to see everything in a time window around an alert:
 ```bash
-awk -v start="18:05:00" -v end="18:10:00" '$0 >= start && $0 <= end' access.log
+grep "08/Dec/2026 18:0[5-9]" evidence/task-5/access.log
 ```
 (adjust the date/time portion to match the log's actual format)

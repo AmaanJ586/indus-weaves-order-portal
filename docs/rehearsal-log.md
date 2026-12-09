@@ -2,7 +2,7 @@
 
 **Date:** 08 Dec 2026
 **Responder:** Amaan Jahangir (all runbook roles performed solo, per the runbook's note)
-**Source material:** `app/access.log` (traffic capture) and `detection/sample-run-output.txt` (rule output), both generated in the same session.
+**Source material:** `evidence/task-5/access.log` (traffic capture) and `evidence/task-5/sample-run-output.txt` (rule output), both generated in the same session.
 
 ## Step-by-step walkthrough
 
@@ -11,7 +11,7 @@
 | 18:05:51–18:05:59 | *(attack traffic occurring)* | `sales1` session fetched order IDs 11, 12, 20, 58, 45, 4, 33 in quick succession — a mix of legitimate single-order lookups and a fast browsing burst. |
 | 18:06:01–18:06:05 | *(attack traffic occurring)* | Same session then requested order IDs 8, 10, 13, 15, 18, 19 — all returned `403`, the deliberate IDOR enumeration attempt blocked by the Task 3 fix. |
 | 18:06:06–18:06:13 | *(attack traffic occurring)* | Same session also sent two SQL injection payloads on `/orders?q=` and probed `/admin` four times (all `403`) — the full chained pattern from Task 2, replayed as a single rehearsal session. |
-| Immediately after capture | **Responder confirms the alert against `access.log`** (runbook, Incident 1, step 1) | Ran `python3 run_all_rules.py ../app/access.log`, saved as `sample-run-output.txt`. Rule 1 showed **one** alert: IDs 11, 12, 20, 45, 58 (18:05:53–18:05:57, status 200). |
+| Immediately after capture | **Responder confirms the alert against `access.log`** (runbook, Incident 1, step 1) | Ran `python3 run_all_rules.py ../evidence/task-5/access.log`, saved as `evidence/task-5/sample-run-output.txt`. Rule 1 showed **one** alert: IDs 11, 12, 20, 45, 58 (18:05:53–18:05:57, status 200). |
 | Immediately after | **Check whether any request returned 200** (runbook step 2) | The Rule 1 alert itself showed only `200`s — which, read in isolation, looks like a non-issue (just normal browsing, matching the known Task 4 false positive). |
 | Immediately after | *(gap identified)* | Manually re-checked the raw `access.log` rather than trusting the Rule 1 alert alone, and found the second burst (orders 8, 10, 13, 15, 18, 19, all `403`, 18:06:01–18:06:05) — this is the real IDOR attempt, and Rule 1 never alerted on it separately because its 60-second cooldown (triggered by the first, benign burst) was still active. |
 | Immediately after | **Check whether the same source tried other patterns** (runbook step 4) | Reviewed Rule 2 and Rule 3 output: both fired in the same session (SQLi payloads at 18:06:06–07, admin probing at 18:06:08–13). This confirmed the IDOR attempt was part of a larger, chained attack session, not an isolated event. |
@@ -25,4 +25,4 @@
 
 ## Supporting comparison: normal traffic (no attack)
 
-For contrast, a second capture of genuinely normal use only (`normal.log` / `normal-run-output.txt`, 18:27:03–18:27:45, all legitimate single-order views and one search) still triggered the same Rule 1 alert (IDs 11, 12, 20, 45, 58) purely from quick browsing — confirming this is a real, repeatable false positive, not a one-off from Task 4.
+For contrast, a second capture of genuinely normal use only (`evidence/task-5/normal.log` / `evidence/task-5/normal-run-output.txt`, 18:27:03–18:27:45, all legitimate single-order views and one search) still triggered the same Rule 1 alert (IDs 11, 12, 20, 45, 58) purely from quick browsing — confirming this is a real, repeatable false positive, not a one-off from Task 4.
